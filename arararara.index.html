@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDM Generative AI Guideline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:italic&family=Montserrat:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --idm-main: #1a2a44; 
+            --idm-accent: #d4c3a1; 
+            --idm-bg: #fafafa;
+            --idm-text: #2d3436;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--idm-bg);
+            color: var(--idm-text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .en-title {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.01em;
+            line-height: 0.85;
+            color: var(--idm-main);
+        }
+        .serif-italic {
+            font-family: 'Libre Baskerville', serif;
+            color: var(--idm-accent);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--idm-accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .idm-button {
+            transition: all 0.4s ease;
+            border: 1px solid var(--idm-main);
+        }
+        .idm-button:hover {
+            color: #fff;
+            background-color: var(--idm-main);
+        }
+        .subject-list {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .quadrant-card:hover .subject-list {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+        .quadrant-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .asymmetric-image {
+            box-shadow: 40px 40px 0px 0px rgba(212, 195, 161, 0.15);
+        }
+        .highlight-text {
+            background: linear-gradient(transparent 70%, rgba(212, 195, 161, 0.2) 0%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+            <div class="font-bold text-lg tracking-[0.2em] text-[#1a2a44]">IDM <span class="font-light">GUIDELINE</span></div>
+            <div class="hidden md:flex space-x-10 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="#manifesto" class="nav-link">Manifesto</a>
+                <a href="#analysis" class="nav-link">Analysis</a>
+                <a href="#principles" class="nav-link">The Code</a>
+                <a href="#" class="idm-button px-6 py-2 rounded-full text-[#1a2a44]">Explore</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center px-8 pt-20">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 z-10" data-aos="fade-up" data-aos-duration="1200">
+                <span class="text-[#d4c3a1] font-bold tracking-[0.3em] text-xs uppercase mb-6 block">Academic Integrity</span>
+                <h1 class="en-title text-7xl md:text-[10rem] font-black mb-8 leading-none">
+                    CO-<br>EVOLVE.
+                </h1>
+                <p class="text-lg md:text-xl font-light leading-relaxed max-w-xl text-gray-500">
+                    技術を拒絶するのではなく、共に進化する道を選ぶ。<br>
+                    IDM Generative AI Guideline
+                </p>
+            </div>
+            <div class="md:col-span-5 relative" data-aos="fade-left" data-aos-delay="300">
+                <div class="aspect-[4/5] bg-gray-200 overflow-hidden asymmetric-image">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover mix-blend-multiply opacity-80" alt="Office Space">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="manifesto" class="py-40 px-8 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-16" data-aos="fade-up">
+                <h2 class="en-title text-5xl font-black mb-4 uppercase">Manifesto</h2>
+                <div class="w-12 h-1 bg-[#d4c3a1]"></div>
+            </div>
+            
+            <div class="space-y-12 text-xl md:text-2xl leading-relaxed text-[#1a2a44]" data-aos="fade-up" data-aos-delay="200">
+                <p class="font-bold">
+                    IDM（国際デザイン経営学科）は、<span class="highlight-text">「Wicked Problems（単一の正解が存在しない複雑な社会課題）」</span>に立ち向かうリーダーを育成することを目指している。
+                </p>
+                <p>
+                    そのような課題に向き合うためには、共感・論理・マネジメントを行き来しながら、不確実な状況下で意思決定する力が不可欠である。
+                </p>
+                <p>
+                    生成AIは、この複雑性に対処するための強力な支援ツールである。したがって、<span class="font-bold border-b-2 border-[#d4c3a1]">IDMでは生成AIの使用を一律に禁止しない。</span>
+                </p>
+                <p class="text-gray-500">
+                    一方で、生成AIは「答えを与えてくれる存在」ではない。
+                </p>
+                <div class="p-10 bg-[#fafafa] border-l-4 border-[#1a2a44] mt-16">
+                    <p class="text-lg leading-loose italic">
+                        IDMでは、生成AIを<span class="serif-italic font-bold text-2xl">「自らがマネジメントすべきチームメンバーの一人」</span>として捉え、知的・倫理的・責任ある使用を学生に求める。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="analysis" class="py-40 px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-24" data-aos="fade-up">
+                <h2 class="en-title text-7xl font-black mb-4 uppercase">Analysis</h2>
+                <p class="text-gray-400 font-bold tracking-widest text-xs uppercase mb-12">カリキュラムとAIの親和性分析</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-b border-gray-200 py-10">
+                    <div>
+                        <span class="text-[#d4c3a1] font-bold text-xs uppercase tracking-widest block mb-2">Vertical Axis</span>
+                        <h3 class="text-xl font-bold mb-4">生成AIの活用・影響度</h3>
+                        <p class="text-sm text-gray-500">技術的補助が直接的な成果に結びつく度合いを示します。</p>
+                    </div>
+                    <div>
+                        <span class="text-[#d4c3a1] font-bold text-xs uppercase tracking-widest block mb-2">Horizontal Axis</span>
+                        <h3 class="text-xl font-bold mb-4">人間の価値判断・文脈理解</h3>
+                        <p class="text-sm text-gray-500">背景理解・倫理・解釈がどれだけ必要かを示します。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="quadrant-card bg-[#1a2a44] text-white p-10 flex flex-col justify-between group relative overflow-hidden" data-aos="fade-up">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="px-3 py-1 border border-[#d4c3a1] text-[#d4c3a1] text-[10px] font-bold tracking-widest uppercase">Q2 / Co-pilot</span>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4">拡張・共創領域</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">AIと人間の役割分担が最も重要となるIDMの中核領域。</p>
+                        <div class="subject-list text-xs space-y-4 pt-4 border-t border-white/10 text-gray-400">
+                            <p><strong class="text-[#d4c3a1]">Design Thinking (Basic)</strong><br>アイデア発散はAI、価値の所在判断は人間。</p>
+                            <p><strong class="text-[#d4c3a1]">国際デザイン経営概論</strong><br>事例比較はAI、文化文脈の読解は人間。</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-between items-center group-hover:opacity-0 transition-opacity">
+                        <span class="text-[10px] font-bold tracking-widest uppercase text-[#d4c3a1]">View Subjects</span>
+                        <span class="text-2xl">→</span>
+                    </div>
+                </div>
+                <div class="quadrant-card bg-white border border-gray-100 p-10 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="px-3 py-1 border border-gray-200 text-gray-400 text-[10px] font-bold tracking-widest uppercase">Q3 / Guardian</span>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4 text-[#1a2a44]">人間中心・コア領域</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">人間そのものが価値となる領域。AIは批判的に検証する対象。</p>
+                        <div class="subject-list text-xs space-y-4 pt-4 border-t border-gray-100 text-gray-500">
+                            <p><strong>企業倫理</strong><br>善悪・責任・信頼の判断。人間の価値観が100%。</p>
+                            <p><strong>コ・デザインプロジェクト</strong><br>現場対応・合意形成。人間関係そのものが成果。</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-between items-center group-hover:opacity-0 transition-opacity">
+                        <span class="text-[10px] font-bold tracking-widest uppercase text-gray-400">View Subjects</span>
+                        <span class="text-2xl text-gray-300">→</span>
+                    </div>
+                </div>
+                <div class="quadrant-card bg-gray-900 text-white p-10 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="px-3 py-1 border border-gray-700 text-gray-500 text-[10px] font-bold tracking-widest uppercase">Q1 / Accelerator</span>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4">効率化・自動化領域</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">AIで作業を任せ、試行回数とスピードを飛躍的に高める領域。</p>
+                        <div class="subject-list text-xs space-y-4 pt-4 border-t border-white/10 text-gray-300">
+                            <p><strong class="text-[#d4c3a1]">プログラミング基礎</strong><br>コード生成・修正。AI活用で劇的に効率が変わる。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quadrant-card bg-gray-100 p-10 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="px-3 py-1 border border-gray-300 text-gray-400 text-[10px] font-bold tracking-widest uppercase">Q4 / Tutor</span>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4 text-[#1a2a44]">基礎理論・認知基盤</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed mb-6">理解度確認のためにAIを使う、学びの土台となる領域。</p>
+                        <div class="subject-list text-xs space-y-4 pt-4 border-t border-gray-200 text-gray-600">
+                            <p><strong>微分積分学 / 線形代数学</strong><br>構造理解と計算。後続科目の土台となる演習。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="principles" class="py-40 px-8 bg-white overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-32" data-aos="fade-up">
+                <h2 class="en-title text-7xl font-black mb-6 uppercase">The Code</h2>
+                <div class="w-16 h-1 bg-[#d4c3a1] mx-auto"></div>
+            </div>
+
+            <div class="space-y-40">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12" data-aos="fade-up">
+                    <div class="md:col-span-1 text-5xl font-black text-gray-100">01</div>
+                    <div class="md:col-span-11">
+                        <h4 class="text-2xl font-bold mb-6 tracking-tight text-[#1a2a44]">You represent the output. <span class="text-gray-300 ml-4 font-light text-lg">主体性の原則</span></h4>
+                        <p class="text-gray-500 leading-loose mb-8">AIをどれだけ利用したかに関わらず、最終成果物の責任は100%学生本人にある。自分の言葉で説明できない内容は使用しない。</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12" data-aos="fade-up">
+                    <div class="md:col-span-1 text-5xl font-black text-gray-100">02</div>
+                    <div class="md:col-span-11">
+                        <h4 class="text-2xl font-bold mb-6 tracking-tight text-[#1a2a44]">Transparent Baton Pass. <span class="text-gray-300 ml-4 font-light text-lg">誠実性の原則</span></h4>
+                        <p class="text-gray-500 leading-loose mb-8">プロフェッショナルな現場において、ツールの使用を隠すことは不誠実である。AIとの協働プロセス（プロンプトや修正過程）を透明化せよ。</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12" data-aos="fade-up">
+                    <div class="md:col-span-1 text-5xl font-black text-gray-100">03</div>
+                    <div class="md:col-span-11">
+                        <h4 class="text-2xl font-bold mb-6 tracking-tight text-[#1a2a44]">Wrestle in the center. <span class="text-gray-300 ml-4 font-light text-lg">批判的思考の原則</span></h4>
+                        <p class="text-gray-500 leading-loose mb-8">AIの回答を「正解」として受け取らない。自分の判断の弱点を見つけるための「壁打ち相手」として活用し、思考を深める。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-32 px-8 bg-[#1a2a44] text-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-10 md:mb-0">
+                <div class="font-black text-2xl tracking-[0.3em] mb-4">IDM <span class="text-[#d4c3a1]">TUS</span></div>
+                <p class="text-[10px] tracking-[0.4em] opacity-40 uppercase">International Digital Design & Management</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-[9px] opacity-30">© 2025 Tokyo University of Science. Dept of IDM.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
